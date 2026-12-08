@@ -7,51 +7,57 @@
 .row input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border:2px solid #82b3c9;background:#fff;border-radius:50%;box-shadow:0 1px 2px #9cb8c5}
 .row input[type=range]::-moz-range-thumb{width:13px;height:13px;background:#fff;border:2px solid #82b3c9;border-radius:50%}
 .lookLabel{font-size:13px;margin:13px 0 7px}.earTypes,.colors,.colors>div{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.earTypes button{padding:5px 9px;flex:1;white-space:nowrap;font-size:14px}.earTypes [aria-pressed=true],.autoColor[aria-pressed=true],.picker.chosen{background:#e3f3fa;border-color:#70a3bb;color:#285f7d}.swatch{display:block;padding:0;width:23px;height:23px;border-radius:50%;border:1px solid #233a512f;background:var(--color)!important}.swatch[aria-pressed=true]{outline:2px solid #497c92;outline-offset:2px}.picker,.autoColor{font-size:12px;border:1px solid var(--line);padding:3px 7px;border-radius:6px;cursor:pointer}.picker{position:relative;display:inline-flex;align-items:center;gap:4px}.picker:before{content:'';width:11px;height:11px;border-radius:50%;background:conic-gradient(#f89aa5,#ffe19f,#a5dfbc,#8bbdef,#f89aa5)}.picker input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.picker:focus-within{outline:2px solid #497c92}#readColors{display:inline-flex;margin-left:4px;vertical-align:middle}#readColors i{display:block;width:12px;height:12px;border:1px solid white;border-radius:50%}.mount[hidden]{display:none}.emptyPreview{font-size:15px;padding:15px;color:#416379;background:#ffffffdd;border-radius:12px}.earAdjust{border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);margin:12px 0 0;padding:6px 0;font-size:13px}.earAdjust summary{cursor:pointer;font-weight:700;padding:4px 0}.earAdjust[open] summary{margin-bottom:6px}.earAdjust select{padding:4px 7px}.earAdjust .hint{margin:5px 0}.stage{cursor:pointer}.stage:focus-visible{outline:3px solid #437f9d;outline-offset:-4px}.foot .tools{flex-wrap:wrap}#record:before{content:"";width:9px;height:9px;border-radius:50%;background:#d75868}#record.recording{background:#fff1f2;border-color:#db9199}#record.recording:before{border-radius:2px}#record:disabled{cursor:default}#placeMouth[hidden]{display:none}.stage.placing .frame{cursor:crosshair}.earTypes button{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;min-height:66px;min-width:56px;padding:4px 6px;background:#f5fafd}.earTypes canvas{width:49px;height:34px}.earTypes [aria-pressed=true]{background:#e8f5fc;box-shadow:inset 0 -2px 0 #b8daec}.earAdjust .row[hidden]{display:none}
-/* Keep the actual interactive canvas visible while the editor scrolls. */
-@media (max-width:680px) {
-  .layout.has-photo {display:block}
-  .has-photo > .preview-column, .has-photo .preview-card {display:contents}
-  .has-photo .cardhead {background:white;border:1px solid var(--line);border-radius:16px 16px 0 0;padding:8px 13px}
-  .has-photo .stage {
-    --preview-height:35vh;
-    position:-webkit-sticky;position:sticky;
-    top:0;top:var(--safe-top,env(safe-area-inset-top,0px));z-index:5;
-    height:var(--preview-height);min-height:0;
-    padding:8px 10px;border:1px solid #a8cbdc;border-radius:10px;
-    box-shadow:0 3px 9px #294c632b
-  }
-  .has-photo .frame {max-height:calc(var(--preview-height) - 18px);border-width:3px}
-  .has-photo .mount:before {width:34px;height:9px;left:calc(50% - 17px)}
-  .has-photo .foot {background:#fff;border:1px solid var(--line);border-radius:0 0 14px 14px}
-  .has-photo .side {margin-top:12px}
-  .has-photo .side input,.has-photo .side button,.has-photo .side select,.has-photo .side summary {
-    scroll-margin-top:calc(35vh + var(--safe-top,env(safe-area-inset-top,0px)) + 10px)
-  }
+.tune-launch {display:none}
+.has-photo .tune-launch {
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  margin-left:auto;margin-right:9px;padding:4px 11px;border:1px solid #aed3e3;
+  border-radius:18px;background:#eaf6fb;color:#286381;font-size:13px
 }
-@media (min-width:600px) and (max-width:1100px) and (orientation:landscape) and (max-height:600px) {
-  .layout.has-photo {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(265px,1fr);gap:10px}
-  .has-photo > .preview-column {display:block;position:-webkit-sticky;position:sticky;top:0;top:var(--safe-top,env(safe-area-inset-top,0px));min-width:0}
-  .has-photo .preview-card {display:block}
-  .has-photo .preview-column .stage {--preview-height:51vh;position:relative;top:auto;height:var(--preview-height);min-height:0;padding:6px}
-  .has-photo .frame {max-height:calc(var(--preview-height) - 14px);border-width:3px}
-  .has-photo .cardhead {padding:4px 10px}
-  .has-photo .foot {padding:5px}
-  .has-photo .side {margin-top:0}
-  .has-photo .side input,.has-photo .side button,.has-photo .side select,.has-photo .side summary {scroll-margin-top:8px}
+.tune-launch .ic {width:15px;height:15px}
+#tuneDialog {
+  width:calc(100% - 24px);max-width:440px;max-height:calc(100% - 24px);
+  max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  margin:auto;padding:0;overflow:hidden;color:var(--ink);background:#fff;
+  border:1px solid #bdd8e5;border-radius:21px;box-shadow:0 18px 75px #16394c45
 }
-@supports (height:clamp(124px,35svh,320px)) {
-  @media (max-width:680px) {
-    .has-photo .stage {--preview-height:clamp(124px,35svh,320px)}
-  }
-  @media (min-width:600px) and (max-width:1100px) and (orientation:landscape) and (max-height:600px) {
-    .has-photo .preview-column .stage {--preview-height:51svh}
-  }
+#tuneDialog[open] {display:flex;flex-direction:column}
+#tuneDialog::backdrop {background:rgba(30,57,74,.49)}
+.tune-head {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid #dfebf0}
+.tune-head h2 {font-size:17px;letter-spacing:1px}
+#tuneDone {border:0;border-radius:20px;background:#286d90;color:white;padding:7px 17px;font-size:14px}
+.tune-body,.tune-settings {display:flex;flex-direction:column;min-height:0;min-width:0}
+.tune-preview {
+  --picture-height:33vh;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  height:var(--picture-height);padding:10px 14px;
+  background-color:#edf7fa;background-image:radial-gradient(#ccdee6 1px,transparent 1px);background-size:12px 12px
 }
-@media (pointer:coarse) {
-  .row input[type=range] {height:32px;background-size:100% 6px;background-position:center;background-repeat:no-repeat;touch-action:pan-y}
-  .row input[type=range]::-webkit-slider-thumb {width:21px;height:21px}
-  .row input[type=range]::-moz-range-thumb {width:18px;height:18px}
+@supports (height:clamp(100px,33dvh,290px)){.tune-preview {--picture-height:clamp(100px,33dvh,290px)}}
+.tune-preview .mount:before {display:none}
+.tune-preview .frame {max-height:calc(var(--picture-height) - 20px);border-width:3px;border-radius:9px;box-shadow:0 2px 9px #36566b26}
+.tune-tabs {display:flex;flex:none;gap:4px;margin:12px 14px 4px;padding:3px;border-radius:13px;background:#eef5f8}
+.tune-tabs button {flex:1;min-height:36px;padding:5px;border:1px solid transparent;background:transparent;font-size:14px}
+.tune-tabs button[aria-pressed=true] {border-color:#c6dce6;background:#fff;color:#235e7c;box-shadow:0 1px 3px #285a7420}
+.tune-scroll {overflow:auto;overscroll-behavior:contain;min-height:0;padding:3px 16px 12px}
+.tune-scroll .row {grid-template-columns:62px minmax(0,1fr) 51px;gap:8px;margin:4px 0}
+.tune-scroll input[type=range] {height:34px;background-size:100% 5px;background-position:center;background-repeat:no-repeat;touch-action:pan-y}
+.tune-scroll input[type=range]::-webkit-slider-thumb {width:20px;height:20px}
+.tune-scroll input[type=range]::-moz-range-thumb {width:17px;height:17px}
+.tune-scroll .line {margin:7px 0;font-size:13px}
+.tune-scroll select {padding:4px 6px}
+.tune-scroll [hidden] {display:none!important}
+.tune-scroll .hint {font-size:12px;margin:7px 0}
+@media (max-width:680px),(max-height:600px) and (pointer:coarse) {
+  .has-photo .side #ranges {display:none}
+  .has-photo #tabs button::after {content:'›';margin-left:5px}
+  .has-photo .preview-card .cardhead {padding-left:14px;padding-right:14px}
 }
+@media (orientation:landscape) and (min-width:570px) and (max-height:600px){
+  #tuneDialog {max-width:750px}
+  .tune-body {flex-direction:row}
+  .tune-preview {--picture-height:64vh;flex:1 1 48%}
+  .tune-settings {flex:1 1 52%}
+}
+.tune-open,.tune-open body {overflow:hidden}
 </style><script type="text/plain" id="third-party-notices">MediaPipe Tasks Vision and Face Landmarker — Google LLC.
 
                                  Apache License
@@ -257,13 +263,19 @@
    limitations under the License.
 </script></head><body><div class="bar"><div class="barinner"><div class="brand"><canvas class="logo" width="144" height="114"></canvas>云朵相机 <small>CLOUD STUDIO</small></div><label class="file"><i data-i="upload"></i>上传照片<input id="upload" type="file" accept="image/*"></label></div></div>
 <main><header class="heroline"><div><h1>云朵大眼萌相机</h1><p>挑一对耳朵，调一抹瞳色，让照片眨眨眼。</p></div><canvas class="heroart" width="400" height="182" aria-hidden="true"></canvas></header>
-<div class="layout"><div class="preview-column"><section class="card preview-card"><div class="cardhead"><div class="sect"><i data-i="frame"></i><h2>角色预览</h2></div><span class="pill" id="live">等待照片</span></div><div class="stage" role="button" tabindex="0" aria-label="点击上传或更换照片，拖动可调整五官与耳朵"><div class="mount" hidden><canvas class="frame" id="view" aria-label="角色预览，可拖动五官定位"></canvas></div></div><div class="foot"><div class="tools"><button class="small" id="play"><i data-i="pause"></i>暂停</button><button class="small" id="compare" aria-pressed="false"><i data-i="compare"></i>查看原图</button><button class="small" id="record" disabled>开始录屏</button></div><span class="dimension" id="dimensions"></span></div></section>
+<div class="layout"><div class="preview-column"><section class="card preview-card"><div class="cardhead"><div class="sect"><i data-i="frame"></i><h2>角色预览</h2></div><button class="tune-launch" id="openTune" type="button" aria-haspopup="dialog"><i data-i="sliders"></i>微调</button><span class="pill" id="live">等待照片</span></div><div class="stage" role="button" tabindex="0" aria-label="点击上传或更换照片，拖动可调整五官与耳朵"><div class="mount" hidden><canvas class="frame" id="view" aria-label="角色预览，可拖动五官定位"></canvas></div></div><div class="foot"><div class="tools"><button class="small" id="play"><i data-i="pause"></i>暂停</button><button class="small" id="compare" aria-pressed="false"><i data-i="compare"></i>查看原图</button><button class="small" id="record" disabled>开始录屏</button></div><span class="dimension" id="dimensions"></span></div></section>
 <div class="source card"><img id="thumb" alt=""><div class="txt"><strong id="filename">尚未选择照片</strong><small id="method">支持真人与二次元角色</small></div><select id="mode" aria-label="识别方式"><option value="auto">自动识别</option><option value="anime">二次元识别</option><option value="real">真人识别</option></select><button class="small" id="detect">重新定位</button></div></div>
 <aside class="side"><section class="card section"><div class="sect"><i data-i="frame"></i><h2>角色造型</h2></div><h3 class="lookLabel">耳朵款式</h3><div class="earTypes" id="earTypes"><button data-type="dog" aria-pressed="true">垂耳狗</button><button data-type="rabbit" aria-pressed="false">兔耳</button><button data-type="cat" aria-pressed="false">猫耳</button><button data-type="fox" aria-pressed="false">狐耳</button></div>
 <h3 class="lookLabel">耳朵颜色</h3><div class="colors"><div id="earSwatches"></div><label class="picker">自选<input id="earPicker" type="color" value="#fffdf6" aria-label="自定义耳朵颜色"></label></div>
-<details class="earAdjust" id="earAdjust"><summary>耳朵大小、位置、间距与倾斜</summary><div class="line"><label>调整 <select id="earTarget"><option value="pair">双耳一起</option><option value="left">画面左耳</option><option value="right">画面右耳</option></select></label><button class="reset" id="earReset" type="button">↺ 还原当前调整</button></div><label class="row"><span>大小</span><input type="range" id="ear-scale" min="20" max="220" value="100" step="1"><output id="ear-value-scale">100%</output></label><label class="row"><span>双耳间距</span><input type="range" id="ear-spacing" min="45" max="170" value="100" step="1"><output id="ear-value-spacing">100%</output></label><label class="row"><span>水平偏移</span><input type="range" id="ear-x" min="-100" max="100" value="0" step="0.1"><output id="ear-value-x">0%</output></label><label class="row"><span>垂直偏移</span><input type="range" id="ear-y" min="-100" max="100" value="0" step="0.1"><output id="ear-value-y">0%</output></label><label class="row"><span>倾斜角度</span><input type="range" id="ear-tilt" min="-180" max="180" step="1" value="0"><output id="ear-value-tilt">0°</output></label><p class="hint">正角度顺时针旋转。也可以直接拖动预览里的耳朵。</p></details><h3 class="lookLabel">双眼瞳色 <span id="readColors" aria-label="双眼共用瞳色"></span></h3><div class="colors"><div id="eyeSwatches"></div><label class="picker">自选<input id="eyePicker" type="color" value="#cc73a5" aria-label="自定义眼睛颜色"></label></div></section><section class="card section"><div class="line"><div class="sect"><i data-i="sliders"></i><h2>五官微调</h2></div><button class="reset" id="reset">↺ 还原当前部位</button></div><div class="tabs" id="tabs"><button data-n="0" class="active">双眼</button><button data-n="2">嘴巴</button></div><div id="ranges"></div><button id="placeMouth" class="small" hidden>点原图校准嘴巴</button><p class="hint">拖动任意一只眼睛可同时移动双眼，保持原有间距。</p>
+<details class="earAdjust" id="earAdjust"><summary>耳朵大小、位置、间距与倾斜</summary><div id="earFields"><div class="line"><label>调整 <select id="earTarget"><option value="pair">双耳一起</option><option value="left">画面左耳</option><option value="right">画面右耳</option></select></label><button class="reset" id="earReset" type="button">↺ 还原当前调整</button></div><label class="row"><span>大小</span><input type="range" id="ear-scale" min="20" max="220" value="100" step="1"><output id="ear-value-scale">100%</output></label><label class="row"><span>双耳间距</span><input type="range" id="ear-spacing" min="45" max="170" value="100" step="1"><output id="ear-value-spacing">100%</output></label><label class="row"><span>水平偏移</span><input type="range" id="ear-x" min="-100" max="100" value="0" step="0.1"><output id="ear-value-x">0%</output></label><label class="row"><span>垂直偏移</span><input type="range" id="ear-y" min="-100" max="100" value="0" step="0.1"><output id="ear-value-y">0%</output></label><label class="row"><span>倾斜角度</span><input type="range" id="ear-tilt" min="-180" max="180" step="1" value="0"><output id="ear-value-tilt">0°</output></label><p class="hint">正角度顺时针旋转。也可以直接拖动预览里的耳朵。</p></div></details><h3 class="lookLabel">双眼瞳色 <span id="readColors" aria-label="双眼共用瞳色"></span></h3><div class="colors"><div id="eyeSwatches"></div><label class="picker">自选<input id="eyePicker" type="color" value="#cc73a5" aria-label="自定义眼睛颜色"></label></div></section><section class="card section"><div class="line"><div class="sect"><i data-i="sliders"></i><h2>五官微调</h2></div><button class="reset" id="reset">↺ 还原当前部位</button></div><div class="tabs" id="tabs"><button data-n="0" class="active">双眼</button><button data-n="2">嘴巴</button></div><div id="ranges"></div><button id="placeMouth" class="small" hidden>点原图校准嘴巴</button><p class="hint">拖动任意一只眼睛可同时移动双眼，保持原有间距。</p>
 <div class="subhead"><h3>动态与装饰</h3><div class="switches"><label><input id="blink" type="checkbox" checked>眨眼</label><label><input id="hair" type="checkbox" checked>发丝飘动</label><label><input id="ears" type="checkbox" checked>显示耳朵</label></div></div></section>
 <section class="card section"><div class="sect"><i data-i="download"></i><h2>保存作品</h2></div><div class="exports"><button id="png"><i data-i="photo"></i>保存 PNG</button><button class="primary" id="gif"><i data-i="film"></i>保存 GIF</button></div><p class="hint">PNG 保存当前画面，GIF 保存 3.2 秒循环动画。</p></section></aside></div><p class="status" role="status" id="status"></p></main>
+<dialog id="tuneDialog" aria-labelledby="tuneTitle">
+<header class="tune-head"><h2 id="tuneTitle">造型微调</h2><button type="button" id="tuneDone" autofocus>完成</button></header>
+<div class="tune-body"><div class="tune-preview" id="tunePicture"></div>
+<div class="tune-settings"><div class="tune-tabs" role="group" aria-label="选择调整部位"><button type="button" data-part="eyes">双眼</button><button type="button" data-part="ears">耳朵</button><button type="button" data-part="mouth">嘴巴</button></div>
+<div class="tune-scroll"><div id="tuneFace"></div><div id="tuneEars" hidden></div></div></div></div>
+</dialog>
 <script>(() => {
   const TAU = 2 * Math.PI;
   const cache = new WeakMap();
@@ -1217,4 +1229,71 @@ $('png').onclick=()=>{if(!source)return;let c=document.createElement('canvas');c
 $('gif').onclick=async()=>{if(!source)return;const btn=$('gif'),s=source,p=structuredClone(points),o={...options(),original:false},ratio=Math.min(1,480/Math.max(s.width,s.height));btn.disabled=true;try{let blob=await makePortraitGif(Math.max(1,Math.round(s.width*ratio)),Math.max(1,Math.round(s.height*ratio)),(c,time)=>drawPortrait(c,s,p,o,time),progress=>btn.textContent='生成中 '+Math.round(progress*100)+'%');save(blob,'gif');$('status').textContent='循环 GIF 已生成。'}catch(e){$('status').textContent='GIF 生成失败：'+e.message}finally{btn.disabled=false;btn.innerHTML=icon('film')+'保存 GIF'}};
 function emptyStudio(){view.parentElement.hidden=true;const prompt=document.createElement('div');prompt.id='emptyPreview';prompt.className='emptyPreview';prompt.textContent='点击此处上传照片';document.querySelector('.stage').append(prompt);$('filename').textContent='尚未选择照片';$('method').textContent='支持真人与二次元角色';$('live').textContent='等待照片';$('thumb').removeAttribute('src');showControls()}
 emptyStudio();
+
+(() => {
+  const dialog = $('tuneDialog');
+  const mount = view.parentElement;
+  const face = $('ranges'), ears = $('earFields');
+  const parts = Array.from(dialog.querySelectorAll('[data-part]'));
+  const phone = matchMedia('(max-width:680px),(max-height:600px) and (pointer:coarse)');
+  const slots = [mount, face, ears].map(node => {
+    const slot = document.createComment('editor slot');
+    node.before(slot);
+    return {node, slot};
+  });
+  let trigger, pageTop, pageLeft;
+  function setPart(part) {
+    const editingEars = part === 'ears';
+    $('tuneFace').hidden = editingEars;
+    $('tuneEars').hidden = !editingEars;
+    parts.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.part === part)));
+    if (!editingEars) {
+      selected = part === 'mouth' ? 2 : 0;
+      showControls();
+    }
+    dialog.querySelector('.tune-scroll').scrollTop = 0;
+  }
+  function open(part, button) {
+    if (!source || dialog.open) return;
+    trigger = button;
+    pageTop = window.scrollY;
+    pageLeft = window.scrollX;
+    if (placingMouth) mouthPlacement(false);
+    original = false;
+    sync();
+    $('tunePicture').appendChild(mount);
+    $('tuneFace').appendChild(face);
+    $('tuneEars').appendChild(ears);
+    setPart(part);
+    document.documentElement.classList.add('tune-open');
+    dialog.showModal();
+  }
+  $('openTune').addEventListener('click', e => open('eyes', e.currentTarget));
+  $('earAdjust').querySelector('summary').addEventListener('click', e => {
+    if (phone.matches && source) {
+      e.preventDefault();
+      open('ears', e.currentTarget);
+    }
+  });
+  $('tabs').addEventListener('click', e => {
+    const button = e.target.closest('[data-n]');
+    if (phone.matches && source && button) open(button.dataset.n === '2' ? 'mouth' : 'eyes', button);
+  });
+  parts.forEach(button => button.addEventListener('click', () => setPart(button.dataset.part)));
+  view.addEventListener('pointerdown', () => {
+    if (dialog.open && drag) setPart(drag.ear ? 'ears' : selected === 2 ? 'mouth' : 'eyes');
+  });
+  $('tuneDone').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => {
+    if (e.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    slots.forEach(({slot,node}) => slot.parentNode.insertBefore(node, slot.nextSibling));
+    document.documentElement.classList.remove('tune-open');
+    if (trigger) trigger.focus({preventScroll:true});
+    window.scrollTo(pageLeft, pageTop);
+  });
+})();
 </script></body></html>
