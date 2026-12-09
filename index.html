@@ -730,7 +730,7 @@ function refineMouth(source,points,mesh){
       const x=cx+span*(u*ux-v*uy),y=cy+span*(u*uy+v*ux);
       if(x<1||x>w-2||y<1||y>h-2)continue;
       const dm=Math.hypot(x-mouth.x*w,y-mouth.y*h)/span;
-      if(mesh&&dm>.23)continue;
+      if(mesh&&dm>.13)continue;
       const skinAt=(u,v)=>get(face,x+span*(ax*u-ay*v),y+span*(ay*u+ax*v));
       const surround=[skinAt(-.23,0),skinAt(.23,0),skinAt(0,-.125),skinAt(0,.125),skinAt(-.14,.11),skinAt(.14,.11)].sort((a,b)=>a-b);
       const cheekFit=(surround[1]+surround[2]+surround[3])/3;
@@ -740,7 +740,9 @@ function refineMouth(source,points,mesh){
         const sample=(u,v)=>get(tone,x+ax*u*half-ay*v*height,y+ay*u*half+ax*v*height);
         let line=0,sym=0,previous=0;
         for(const u of [-.72,-.36,0,.36,.72]){
-          const outer=(sample(u,-1.25)+sample(u,1.35))/2;
+          const top=sample(u,-1.25),bottom=sample(u,1.35);
+          // Lip lines contrast with the skin on both sides, unlike many shadows.
+          const outer=.70*Math.min(top,bottom)+.30*Math.max(top,bottom);
           const inner=Math.min(sample(u,-.34),sample(u,0),sample(u,.34));
           const contrast=clamp(outer-inner,0,180);
           line+=contrast;if(u===-.72)previous=contrast;if(u===.72)sym=Math.min(previous,contrast);
@@ -754,7 +756,7 @@ function refineMouth(source,points,mesh){
       }
     }
   }
-  if(!best||best.score<(mesh?17:11))return points;
+  if(!best||best.score<(mesh?19:10))return points;
   const {x,y,angle,half,height}=best,ax=Math.cos(angle),ay=Math.sin(angle);
   const weights=[];
   for(let u=-1.45;u<=1.45;u+=1/half){
@@ -784,9 +786,18 @@ function refineMouth(source,points,mesh){
     }
     if(sum&&peak>best.score*.42)cols.push({u,v:moment/sum});
   }
+  // Follow the longest continuous trace near the center of the mouth.
+  const runs=[];
+  for(const col of cols){
+    const run=runs[runs.length-1],prev=run&&run[run.length-1];
+    if(!prev||col.u-prev.u>Math.max(2,span*.032)||Math.abs(col.v-prev.v)>Math.max(2,span*.055))runs.push([col]);
+    else run.push(col);
+  }
+  const distance=run=>Math.max(0,run[0].u,-run[run.length-1].u);
+  const trace=runs.sort((a,b)=>(b.length-2*distance(b))-(a.length-2*distance(a)))[0]||[];
   let finalX=centerX,finalY=centerY,finalAngle=angle;
-  if(cols.length>=6){
-    const core=cols.slice(Math.floor(cols.length*.12),Math.ceil(cols.length*.88));
+  if(trace.length>=6){
+    const core=trace.slice(Math.floor(trace.length*.12),Math.ceil(trace.length*.88));
     const median=arr=>arr.sort((a,b)=>a-b)[Math.floor(arr.length/2)];
     const slopes=[];
     for(let i=0;i<core.length;i++)for(let j=i+1;j<core.length;j++){
@@ -795,10 +806,11 @@ function refineMouth(source,points,mesh){
     }
     if(slopes.length){
       const slope=clamp(median(slopes),-.7,.7);
-      const u=(core[0].u+core[core.length-1].u)/2,v=median(core.map(q=>q.v-slope*(q.u-u)));
+      const u=clamp((core[0].u+core[core.length-1].u)/2,-half*.27,half*.27),v=median(core.map(q=>q.v-slope*(q.u-u)));
       finalX+=ux*u-uy*v;finalY+=uy*u+ux*v;finalAngle=theta+Math.atan(slope);
     }
   }
+  if(mesh&&Math.hypot(finalX-mouth.x*w,finalY-mouth.y*h)>span*.14)return points;
   mouth.x=clamp(finalX/w,0,1);mouth.y=clamp(finalY/h,0,1);
   mouth.angle=clamp(Math.round(finalAngle*180/Math.PI),-90,90);
   return points;
